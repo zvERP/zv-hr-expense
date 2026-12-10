@@ -1,6 +1,6 @@
 {
     "name": "HR Expense Document Type",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "summary": "Expense lines with Invoice/Entry behavior and optional auto-processing",
     "license": "AGPL-3",
     "author": "zvERP",
