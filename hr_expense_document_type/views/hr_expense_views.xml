@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_expense_view_expenses_analysis_tree_inherit_document_type" model="ir.ui.view">
+        <field name="name">hr.expense.list.document.type</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_expenses_analysis_tree"/>
+        <field name="arch" type="xml">
+            <field name="payment_mode" position="after">
+                <field name="expense_document_type" optional="show" readonly="not is_editable"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_expense_view_form_inherit_document_type" model="ir.ui.view">
+        <field name="name">hr.expense.form.document.type</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='payment_mode']" position="after">
+                <field
+                    name="expense_document_type"
+                    invisible="payment_mode != 'own_account'"
+                    readonly="state != 'draft'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='date']" position="after">
+                <label
+                    for="invoice_partner_id"
+                    invisible="expense_document_type != 'invoice' or payment_mode != 'own_account'"
+                />
+                <div invisible="expense_document_type != 'invoice' or payment_mode != 'own_account'">
+                    <field name="invoice_partner_id" readonly="state != 'draft'"/>
+                </div>
+                <field
+                    name="invoice_number"
+                    invisible="expense_document_type != 'invoice' or payment_mode != 'own_account'"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="invoice_date_manual"
+                    invisible="expense_document_type != 'invoice' or payment_mode != 'own_account'"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="invoice_notes"
+                    invisible="expense_document_type != 'invoice' or payment_mode != 'own_account'"
+                    readonly="state != 'draft'"
+                />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_hr_expense_document_type" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.expense.document.type</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_expense.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='expenses_setting_container']" position="inside">
+                <setting
+                    id="expense_default_document_type_setting"
+                    string="Default Expense Type"
+                    company_dependent="1"
+                    help="Choose if new expenses default to Gasto or Factura."
+                >
+                    <field name="expense_default_document_type"/>
+                </setting>
+                <setting
+                    id="expense_entry_journal_setting"
+                    string="Expense Entry Journal"
+                    help="Miscellaneous journal used when expense line type is Gasto."
+                >
+                    <field name="expense_entry_journal_id"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
