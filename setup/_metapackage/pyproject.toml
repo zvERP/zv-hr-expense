@@ -1,9 +1,0 @@
-[project]
-name = "zverp-addons-expense"
-version = "16.0"
-
-classifiers=[
-    "Programming Language :: Python",
-    "Framework :: Odoo",
-    "Framework :: Odoo :: 16.0",
-]

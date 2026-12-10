@@ -1,0 +1,45 @@
+name: tests
+
+# Install every addon of the repository with its dependencies and run their
+# tests, in the same oca-ci image that runboat uses to build the demo instance.
+# runboat only builds the instance (and falls back to a base-only database if
+# installation fails), so this workflow is what tells whether a PR is green.
+
+on:
+  pull_request:
+    branches:
+      - "18.0*"
+  push:
+    branches:
+      - "18.0"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    container: ghcr.io/oca/oca-ci/py3.10-odoo18.0:latest
+    name: Odoo 18.0 install and tests
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: odoo
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      OCA_ENABLE_CHECKLOG_ODOO: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install addons and dependencies
+        run: oca_install_addons
+      - name: Initialize test database
+        run: oca_init_test_database
+      - name: Run tests
+        run: oca_run_tests
