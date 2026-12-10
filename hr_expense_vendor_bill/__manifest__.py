@@ -1,6 +1,6 @@
 {
     "name": "HR Expense Vendor Bill",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "summary": "Expense document type with vendor bill flow for invoice expenses",
     "license": "AGPL-3",
     "author": "zvERP",
