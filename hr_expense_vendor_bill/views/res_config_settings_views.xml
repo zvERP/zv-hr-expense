@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_hr_expense_vendor_bill" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.expense.vendor.bill</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_expense.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='expenses_setting_container']" position="inside">
+                <setting string="Expense Entry Journal"
+                         help="Miscellaneous journal used when the expense line type is Gasto."
+                         id="expense_entry_journal_setting">
+                    <field name="expense_entry_journal_id"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
