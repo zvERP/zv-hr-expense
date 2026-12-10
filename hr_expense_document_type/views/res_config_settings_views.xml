@@ -5,32 +5,22 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="hr_expense.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[@name='expenses_setting_container']" position="inside">
-                <div class="col-xs-12 col-md-6 o_setting_box">
-                    <div class="o_setting_left_pane"/>
-                    <div class="o_setting_right_pane">
-                        <label for="expense_default_document_type" string="Default Expense Type"/>
-                        <span class="fa fa-lg fa-building-o" title="Values set here are company-specific." role="img" aria-label="Values set here are company-specific." groups="base.group_multi_company"/>
-                        <div class="text-muted">
-                            Choose if new expenses default to Gasto or Factura.
-                        </div>
-                        <div class="row mt8">
-                            <field name="expense_default_document_type"/>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xs-12 col-md-6 o_setting_box">
-                    <div class="o_setting_left_pane"/>
-                    <div class="o_setting_right_pane">
-                        <label for="expense_entry_journal_id" string="Expense Entry Journal"/>
-                        <div class="text-muted">
-                            Miscellaneous journal used when expense line type is Gasto.
-                        </div>
-                        <div class="row mt8">
-                            <field name="expense_entry_journal_id"/>
-                        </div>
-                    </div>
-                </div>
+            <xpath expr="//block[@name='expenses_setting_container']" position="inside">
+                <setting
+                    id="expense_default_document_type_setting"
+                    string="Default Expense Type"
+                    company_dependent="1"
+                    help="Choose if new expenses default to Gasto or Factura."
+                >
+                    <field name="expense_default_document_type"/>
+                </setting>
+                <setting
+                    id="expense_entry_journal_setting"
+                    string="Expense Entry Journal"
+                    help="Miscellaneous journal used when expense line type is Gasto."
+                >
+                    <field name="expense_entry_journal_id"/>
+                </setting>
             </xpath>
         </field>
     </record>

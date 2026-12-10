@@ -1,10 +1,10 @@
 from odoo import _, Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import float_is_zero
-from odoo.tools.misc import clean_context, format_date
+from odoo.tools import float_round
+from odoo.tools.misc import clean_context
 
 
-ENTRY_JOURNAL_PARAM = "hr_expense.entry_journal_id"
+ENTRY_JOURNAL_PARAM = "hr.expense.entry_journal_id"
 
 
 class HrExpense(models.Model):
@@ -16,31 +16,16 @@ class HrExpense(models.Model):
         default="entry",
         required=True,
         tracking=True,
-        states={"done": [("readonly", True)], "approved": [("readonly", True)], "reported": [("readonly", True)]},
         help="Factura: crea factura proveedor. Gasto: crea asiento contable en diario miscelaneo.",
     )
     invoice_partner_id = fields.Many2one(
         "res.partner",
         string="Proveedor factura",
         tracking=True,
-        states={"done": [("readonly", True)], "approved": [("readonly", True)], "reported": [("readonly", True)]},
     )
-    invoice_number = fields.Char(
-        string="Nº factura",
-        tracking=True,
-        states={"done": [("readonly", True)], "approved": [("readonly", True)], "reported": [("readonly", True)]},
-    )
-    invoice_date_manual = fields.Date(
-        string="Fecha factura",
-        tracking=True,
-        states={"done": [("readonly", True)], "approved": [("readonly", True)], "reported": [("readonly", True)]},
-    )
-
-    invoice_notes = fields.Text(
-        string="Observaciones factura",
-        tracking=True,
-        states={"done": [("readonly", True)], "approved": [("readonly", True)], "reported": [("readonly", True)]},
-    )
+    invoice_number = fields.Char(string="Nº factura", tracking=True)
+    invoice_date_manual = fields.Date(string="Fecha factura", tracking=True)
+    invoice_notes = fields.Text(string="Observaciones factura", tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -52,15 +37,25 @@ class HrExpense(models.Model):
                 if vals.get("company_id")
                 else self.env.company
             )
-            vals["expense_document_type"] = company.sudo().expense_default_document_type or "entry"
+            vals["expense_document_type"] = (
+                company.sudo().expense_default_document_type or "entry"
+            )
         return super().create(vals_list)
 
     def _get_default_expense_sheet_values(self):
-        # If there is an expense with total_amount_company == 0, it means that expense has not been processed by OCR yet
+        # If there is an expense with total_amount == 0, it means that expense has
+        # not been processed by OCR yet
         expenses_with_amount = self.filtered(
-            lambda expense: not float_is_zero(
-                expense.total_amount_company,
-                precision_rounding=expense.company_currency_id.rounding,
+            lambda expense: not (
+                expense.currency_id.is_zero(expense.total_amount_currency)
+                or expense.company_currency_id.is_zero(expense.total_amount)
+                or (
+                    expense.product_id
+                    and not float_round(
+                        expense.quantity,
+                        precision_rounding=expense.product_uom_id.rounding,
+                    )
+                )
             )
         )
 
@@ -101,26 +96,13 @@ class HrExpense(models.Model):
             paid_by = "company" if payment_mode == "company_account" else "employee"
             doc_label = dict(self._fields["expense_document_type"].selection).get(doc_type, doc_type)
 
-            if len(grouped_expenses) > 1:
+            sheet_name = self.env["hr.expense.sheet"]._get_default_sheet_name(todo)
+            if not sheet_name and len(grouped_expenses) > 1:
                 sheet_name = _(
                     "New Expense Report, paid by %(paid_by)s (%(doc_type)s)",
                     paid_by=paid_by,
                     doc_type=doc_label,
                 )
-            else:
-                sheet_name = False
-
-            if len(todo) == 1:
-                sheet_name = todo.name
-            else:
-                dates = todo.mapped("date")
-                if False not in dates:
-                    min_date = format_date(self.env, min(dates))
-                    max_date = format_date(self.env, max(dates))
-                    if min_date == max_date:
-                        sheet_name = min_date
-                    else:
-                        sheet_name = _("%(date_from)s - %(date_to)s", date_from=min_date, date_to=max_date)
 
             values.append(
                 {
@@ -136,11 +118,11 @@ class HrExpense(models.Model):
     def _get_expense_account_destination(self):
         self.ensure_one()
         if self.payment_mode == "company_account":
-            return super()._get_expense_account_destination()
+            return self.sheet_id._get_expense_account_destination()
 
         employee = self.employee_id.sudo()
         partner = (
-            employee.address_home_id.commercial_partner_id
+            employee.work_contact_id.commercial_partner_id
             or employee.user_partner_id.commercial_partner_id
             or employee.user_id.partner_id.commercial_partner_id
             or self.company_id.partner_id.commercial_partner_id
@@ -174,7 +156,7 @@ class HrExpenseSheet(models.Model):
         types = self.expense_line_ids.mapped("expense_document_type")
         return len(types) == 1 and types[0] == "entry"
 
-    @api.constrains("expense_line_ids", "payment_mode")
+    @api.constrains("expense_line_ids")
     def _check_expense_document_type(self):
         for sheet in self.filtered(lambda s: s.payment_mode == "own_account"):
             if len(sheet.expense_line_ids.mapped("expense_document_type")) > 1:
@@ -199,7 +181,7 @@ class HrExpenseSheet(models.Model):
         self.ensure_one()
         employee = self.employee_id.sudo()
         return (
-            employee.address_home_id.commercial_partner_id
+            employee.work_contact_id.commercial_partner_id
             or employee.user_partner_id.commercial_partner_id
             or employee.user_id.partner_id.commercial_partner_id
             or self.company_id.partner_id.commercial_partner_id
@@ -215,6 +197,7 @@ class HrExpenseSheet(models.Model):
         if entry_journal.company_id != self.company_id:
             raise UserError(_("Expense Entry Journal company must match the expense report company."))
 
+        account_tax = self.env["account.tax"]
         currency = self.company_id.currency_id
         entry_ref = self._get_entry_reference()
         move_lines = []
@@ -223,44 +206,44 @@ class HrExpenseSheet(models.Model):
             expense_name = expense.name.split("\n")[0][:64]
             line_name = f"{entry_ref}: {expense_name}"
 
-            tax_data = self.env["account.tax"]._compute_taxes(
-                [
-                    expense._convert_to_tax_base_line_dict(
-                        price_unit=expense.total_amount_company,
-                        currency=currency,
-                    )
-                ]
+            base_line = expense._prepare_base_line_for_taxes_computation(
+                price_unit=expense.total_amount,
+                quantity=1.0,
+                currency_id=currency,
+                rate=1.0,
             )
-            base_line_data, to_update = tax_data["base_lines_to_update"][0]
+            base_lines = [base_line]
+            account_tax._add_tax_details_in_base_lines(base_lines, self.company_id)
+            account_tax._round_base_lines_tax_details(base_lines, self.company_id)
+            account_tax._add_accounting_data_in_base_lines_tax_details(
+                base_lines, self.company_id
+            )
+            tax_results = account_tax._prepare_tax_lines(base_lines, self.company_id)
 
-            base_move_line = {
-                "name": line_name,
-                "account_id": base_line_data["account"].id,
-                "product_id": base_line_data["product"].id,
-                "analytic_distribution": base_line_data["analytic_distribution"],
-                "expense_id": expense.id,
-                "tax_ids": [Command.set(expense.tax_ids.ids)],
-                "tax_tag_ids": to_update["tax_tag_ids"],
-            }
+            for base_line, to_update in tax_results["base_lines_to_update"]:
+                move_lines.append(
+                    {
+                        "name": line_name,
+                        "account_id": base_line["account_id"].id,
+                        "product_id": base_line["product_id"].id,
+                        "analytic_distribution": base_line["analytic_distribution"],
+                        "expense_id": expense.id,
+                        "tax_ids": [Command.set(expense.tax_ids.ids)],
+                        "tax_tag_ids": to_update["tax_tag_ids"],
+                        "balance": to_update["balance"],
+                        "amount_currency": to_update["amount_currency"],
+                        "currency_id": currency.id,
+                    }
+                )
 
-            total_tax_line_balance = 0.0
-            for tax_line_data in tax_data["tax_lines_to_add"]:
-                tax_line_balance = currency.round(tax_line_data["tax_amount"])
-                total_tax_line_balance += tax_line_balance
-                tax_line = {
-                    "name": f"{entry_ref}: {self.env['account.tax'].browse(tax_line_data['tax_id']).name}",
-                    "account_id": tax_line_data["account_id"],
-                    "analytic_distribution": tax_line_data["analytic_distribution"],
-                    "expense_id": expense.id,
-                    "tax_tag_ids": tax_line_data["tax_tag_ids"],
-                    "balance": tax_line_balance,
-                    "tax_base_amount": currency.round(tax_line_data["base_amount"]),
-                    "tax_repartition_line_id": tax_line_data["tax_repartition_line_id"],
-                }
-                move_lines.append(tax_line)
-
-            base_move_line["balance"] = currency.round(expense.total_amount_company - total_tax_line_balance)
-            move_lines.append(base_move_line)
+            for tax_line in tax_results["tax_lines_to_add"]:
+                move_lines.append(
+                    {
+                        **tax_line,
+                        "name": f"{entry_ref}: {tax_line['name']}",
+                        "expense_id": expense.id,
+                    }
+                )
 
             partner = self._get_employee_fallback_partner()
             move_lines.append(
@@ -269,22 +252,34 @@ class HrExpenseSheet(models.Model):
                     "account_id": expense._get_expense_account_destination(),
                     "partner_id": partner.id,
                     "expense_id": expense.id,
-                    "balance": -currency.round(expense.total_amount_company),
+                    "balance": -currency.round(expense.total_amount),
+                    "amount_currency": -currency.round(expense.total_amount),
+                    "currency_id": currency.id,
                 }
             )
 
-        return {
-            **self._prepare_move_vals(),
-            "journal_id": entry_journal.id,
-            "move_type": "entry",
-            "ref": entry_ref,
-            "line_ids": [Command.create(line) for line in move_lines],
-        }
+        move_vals = self._prepare_move_vals()
+        # An entry is not an invoice: keep the accounting date and drop the
+        # invoice date coming from `_prepare_move_vals`.
+        move_vals.pop("invoice_date", None)
+        move_vals.update(
+            {
+                "date": self.accounting_date or fields.Date.context_today(self),
+                "journal_id": entry_journal.id,
+                "move_type": "entry",
+                "ref": entry_ref,
+                "line_ids": [Command.create(line) for line in move_lines],
+            }
+        )
+        return move_vals
 
-    def _prepare_bill_vals(self):
+    def _prepare_bills_vals(self):
         self.ensure_one()
-        move_vals = super()._prepare_bill_vals()
-        invoice_expense = self.expense_line_ids.filtered(lambda exp: exp.expense_document_type == "invoice")[:1]
+        move_vals = super()._prepare_bills_vals()
+        invoice_expenses = self.expense_line_ids.filtered(
+            lambda exp: exp.expense_document_type == "invoice"
+        )
+        invoice_expense = invoice_expenses[:1]
 
         move_vals["ref"] = (
             (invoice_expense.invoice_number or "").strip()
@@ -300,106 +295,68 @@ class HrExpenseSheet(models.Model):
             partner = self._get_employee_fallback_partner()
             move_vals["partner_id"] = partner.id
             move_vals["commercial_partner_id"] = partner.id
+
+        # Copy the attachments of the invoice expenses, without duplicating the
+        # ones having the same checksum, name and mimetype.
+        attachment_commands = []
+        attachment_keys = set()
+        for attachment in invoice_expenses.attachment_ids:
+            key = (
+                attachment.checksum or False,
+                attachment.name or False,
+                attachment.mimetype or False,
+            )
+            if key in attachment_keys:
+                continue
+            attachment_keys.add(key)
+            attachment_commands.append(
+                Command.create(
+                    attachment.copy_data(
+                        {
+                            "res_model": "account.move",
+                            "res_id": False,
+                            "raw": attachment.raw,
+                        }
+                    )[0]
+                )
+            )
+        move_vals["attachment_ids"] = attachment_commands
         return move_vals
 
-    def _copy_invoice_expense_attachments_to_move(self, move):
-        """Copy hr.expense attachments to vendor bill for invoice-type expenses.
-        Deduplicate attachments on target move by (checksum, name, mimetype).
-        """
-        self.ensure_one()
-        invoice_expenses = self.expense_line_ids.filtered(lambda exp: exp.expense_document_type == "invoice")
-        if not invoice_expenses or move.move_type != "in_invoice":
-            return
-
-        source_attachments = self.env["ir.attachment"].search(
-            [("res_model", "=", "hr.expense"), ("res_id", "in", invoice_expenses.ids)]
-        )
-        if not source_attachments:
-            return
-
-        existing_attachments = self.env["ir.attachment"].search(
-            [("res_model", "=", "account.move"), ("res_id", "=", move.id)]
-        )
-        existing_keys = {
-            (att.checksum or False, att.name or False, att.mimetype or False)
-            for att in existing_attachments
-        }
-        for attachment in source_attachments:
-            key = (attachment.checksum or False, attachment.name or False, attachment.mimetype or False)
-            if key in existing_keys:
-                continue
-            attachment.copy({"res_model": move._name, "res_id": move.id})
-            existing_keys.add(key)
-
     def _do_create_moves(self):
+        """Create a miscellaneous entry for the 'Gasto' reports instead of a bill.
+
+        The reports of type 'Gasto' (paid by the employee) do not generate a
+        vendor bill but a journal entry in the configured miscellaneous journal.
+        Everything else ('Factura' reports and company paid expenses) is handled
+        by the core implementation.
+        """
         self = self.with_context(clean_context(self.env.context))
-        skip_context = {
-            "skip_invoice_sync": True,
-            "skip_invoice_line_sync": True,
-            "skip_account_move_synchronization": True,
-            "check_move_validity": False,
-        }
+        entry_sheets = self.filtered(lambda sheet: sheet._is_entry_sheet())
+        moves = super(HrExpenseSheet, self - entry_sheets)._do_create_moves()
+        if not entry_sheets:
+            return moves
 
-        own_account_sheets = self.filtered(lambda sheet: sheet.payment_mode == "own_account")
-        entry_sheets = own_account_sheets.filtered(lambda sheet: sheet._is_entry_sheet())
-        invoice_sheets = own_account_sheets - entry_sheets
-        company_account_sheets = self - own_account_sheets
-
-        invoice_moves = self.env["account.move"].create([sheet._prepare_bill_vals() for sheet in invoice_sheets])
-        for sheet, move in zip(invoice_sheets, invoice_moves):
-            sheet._copy_invoice_expense_attachments_to_move(move)
-
-        moves = invoice_moves
-        if entry_sheets:
-            moves |= self.env["account.move"].create([sheet._prepare_entry_vals() for sheet in entry_sheets])
-
-        payments = self.env["account.payment"].with_context(**skip_context).create(
-            [sheet._prepare_payment_vals() for sheet in company_account_sheets]
-        )
-        payment_moves = payments.move_id
-        moves |= payment_moves
-
-        # Keep vendor bills in draft; only post entry/payment moves.
-        (moves - invoice_moves).action_post()
-        self.activity_update()
-        return moves
-
-    def action_sheet_move_create(self):
-        samples = self.mapped("expense_line_ids.sample")
-        if samples.count(True):
-            if samples.count(False):
-                raise UserError(_("You can't mix sample expenses and regular ones"))
-            self.write({"state": "post"})
-            return
-
-        if any(sheet.state != "approve" for sheet in self):
-            raise UserError(_("You can only generate accounting entry for approved expense(s)."))
-
-        if any(
-            sheet.payment_mode == "own_account" and not sheet._is_entry_sheet() and not sheet.journal_id
-            for sheet in self
-        ):
-            raise UserError(_("Please specify an expense journal in order to generate accounting entries."))
-
-        if any(sheet.payment_mode == "own_account" and sheet._is_entry_sheet() and not sheet._get_entry_journal() for sheet in self):
-            raise UserError(_("Please specify an Expense Entry Journal in settings in order to generate accounting entries."))
-
-        if any(not sheet.bank_journal_id for sheet in self if sheet.payment_mode == "company_account"):
-            raise UserError(_("Please specify a bank journal in order to generate accounting entries."))
-
-        expense_line_ids = self.mapped("expense_line_ids").filtered(
-            lambda r: not float_is_zero(
-                r.total_amount,
-                precision_rounding=(r.currency_id or self.env.company.currency_id).rounding,
+        for sheet in entry_sheets:
+            sheet.accounting_date = (
+                sheet.accounting_date or sheet._calculate_default_accounting_date()
             )
+        return moves | self.env["account.move"].sudo().create(
+            [sheet._prepare_entry_vals() for sheet in entry_sheets]
         )
-        res = expense_line_ids.with_context(clean_context(self.env.context)).action_move_create()
 
-        paid_expenses_company = self.filtered(lambda m: m.payment_mode == "company_account")
-        paid_expenses_company.write({"state": "done", "amount_residual": 0.0, "payment_state": "paid"})
+    def action_sheet_move_post(self):
+        """Post the journal entries but leave the vendor bills in draft.
 
-        paid_expenses_employee = self - paid_expenses_company
-        paid_expenses_employee.write({"state": "post"})
+        The bills created from 'Factura' expenses are reviewed and posted by the
+        accounting team, as they were in 16.0.
+        """
+        self.filtered(lambda sheet: not sheet.account_move_ids)._do_create_moves()
 
-        self.activity_update()
-        return res
+        company_sheets = self.filtered(lambda sheet: sheet.payment_mode == "company_account")
+        employee_sheets = self - company_sheets
+
+        employee_sheets.account_move_ids.filtered(
+            lambda move: move.move_type != "in_invoice"
+        ).action_post()
+        company_sheets.account_move_ids.origin_payment_id.action_post()
