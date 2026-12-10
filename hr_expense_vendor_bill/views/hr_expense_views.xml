@@ -17,16 +17,19 @@
         <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@id='payment_mode']" position="after">
-                <field name="expense_document_type"/>
+                <field name="expense_document_type" readonly="state in ('done', 'approved', 'reported')"/>
             </xpath>
-            <xpath expr="//field[@name='reference']" position="after">
+            <xpath expr="//field[@name='vendor_id']" position="after">
                 <label for="invoice_partner_id" invisible="expense_document_type != 'invoice'"/>
                 <div invisible="expense_document_type != 'invoice'">
-                    <field name="invoice_partner_id"/>
+                    <field name="invoice_partner_id" readonly="state in ('done', 'approved', 'reported')"/>
                 </div>
-                <field name="invoice_number" invisible="expense_document_type != 'invoice'"/>
-                <field name="invoice_date_manual" invisible="expense_document_type != 'invoice'"/>
-                <field name="invoice_notes" invisible="expense_document_type != 'invoice'"/>
+                <field name="invoice_number" invisible="expense_document_type != 'invoice'"
+                       readonly="state in ('done', 'approved', 'reported')"/>
+                <field name="invoice_date_manual" invisible="expense_document_type != 'invoice'"
+                       readonly="state in ('done', 'approved', 'reported')"/>
+                <field name="invoice_notes" invisible="expense_document_type != 'invoice'"
+                       readonly="state in ('done', 'approved', 'reported')"/>
             </xpath>
         </field>
     </record>
@@ -39,11 +42,12 @@
             <field name="payment_mode" position="after">
                 <field name="use_invoice_journal" invisible="1"/>
             </field>
-            <field name="journal_id" position="attributes">
+            <field name="employee_journal_id" position="attributes">
                 <attribute name="invisible">payment_mode != 'own_account' and not use_invoice_journal</attribute>
             </field>
-            <field name="bank_journal_id" position="attributes">
+            <field name="payment_method_line_id" position="attributes">
                 <attribute name="invisible">payment_mode != 'company_account' or use_invoice_journal</attribute>
+                <attribute name="required">payment_mode == 'company_account' and not use_invoice_journal</attribute>
             </field>
         </field>
     </record>
