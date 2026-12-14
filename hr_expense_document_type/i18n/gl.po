@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hr_expense_document_type\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Galician\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "%(date_from)s - %(date_to)s"
+msgstr ""
+
+#. module: hr_expense_document_type
+#: model_terms:ir.ui.view,arch_db:hr_expense_document_type.res_config_settings_view_form_inherit_hr_expense_document_type
+msgid ""
+"<span class=\"fa fa-lg fa-building-o\" title=\"Values set here are company-"
+"specific.\" role=\"img\" aria-label=\"Values set here are company-"
+"specific.\" groups=\"base.group_multi_company\"/>"
+msgstr ""
+"<span class=\"fa fa-lg fa-building-o\" title=\"Os valores establecidos aquí "
+"son específicos da empresa.\" role=\"img\" aria-label=\"Os valores "
+"establecidos aquí son específicos da empresa.\" "
+"groups=\"base.group_multi_company\"/>"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "@gastos %(employee)s con factura"
+msgstr "@gastos %(employee)s con factura"
+
+#. module: hr_expense_document_type
+#: model_terms:ir.ui.view,arch_db:hr_expense_document_type.res_config_settings_view_form_inherit_hr_expense_document_type
+msgid "Choose if new expenses default to Gasto or Factura."
+msgstr "Escolla se os novos gastos son por defecto Gasto ou Factura."
+
+#. module: hr_expense_document_type
+#: model:ir.model,name:hr_expense_document_type.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: hr_expense_document_type
+#: model:ir.model,name:hr_expense_document_type.model_res_config_settings
+msgid "Config Settings"
+msgstr "Axustes de configuración"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_res_company__expense_default_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_res_config_settings__expense_default_document_type
+msgid "Default Expense Document Type"
+msgstr "Tipo de documento de gasto predeterminado"
+
+#. module: hr_expense_document_type
+#: model_terms:ir.ui.view,arch_db:hr_expense_document_type.res_config_settings_view_form_inherit_hr_expense_document_type
+msgid "Default Expense Type"
+msgstr "Tipo de gasto predeterminado"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,help:hr_expense_document_type.field_res_company__expense_default_document_type
+#: model:ir.model.fields,help:hr_expense_document_type.field_res_config_settings__expense_default_document_type
+msgid "Default document type used when creating new expenses."
+msgstr "Tipo de documento predeterminado que se usa ao crear novos gastos."
+
+#. module: hr_expense_document_type
+#: model:ir.model,name:hr_expense_document_type.model_hr_expense
+msgid "Expense"
+msgstr "Gasto"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_res_config_settings__expense_entry_journal_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_document_type.res_config_settings_view_form_inherit_hr_expense_document_type
+msgid "Expense Entry Journal"
+msgstr "Diario de asentos de gastos"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "Expense Entry Journal company must match the expense report company."
+msgstr ""
+"A empresa do diario de asentos de gastos debe coincidir coa empresa do "
+"informe de gastos."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "Expense Entry Journal must be of type Miscellaneous."
+msgstr "O diario de asentos de gastos debe ser do tipo misceláneo."
+
+#. module: hr_expense_document_type
+#: model:ir.model,name:hr_expense_document_type.model_hr_expense_sheet
+msgid "Expense Report"
+msgstr "Informe de gastos"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "Expenses in the same report must have the same document type."
+msgstr "Os gastos do mesmo informe deben ter o mesmo tipo de documento."
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields.selection,name:hr_expense_document_type.selection__hr_expense__expense_document_type__invoice
+#: model:ir.model.fields.selection,name:hr_expense_document_type.selection__res_company__expense_default_document_type__invoice
+msgid "Factura"
+msgstr "Factura"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,help:hr_expense_document_type.field_hr_expense__expense_document_type
+msgid ""
+"Factura: crea factura proveedor. Gasto: crea asiento contable en diario "
+"miscelaneo."
+msgstr ""
+"Factura: crea unha factura de provedor. Gasto: crea un asento contable no "
+"diario misceláneo."
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_hr_expense__invoice_date_manual
+msgid "Fecha factura"
+msgstr "Data da factura"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields.selection,name:hr_expense_document_type.selection__hr_expense__expense_document_type__entry
+#: model:ir.model.fields.selection,name:hr_expense_document_type.selection__res_company__expense_default_document_type__entry
+msgid "Gasto"
+msgstr "Gasto"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,help:hr_expense_document_type.field_res_config_settings__expense_entry_journal_id
+msgid "Miscellaneous journal used for expense lines of type 'Entry'."
+msgstr "Diario misceláneo empregado para as liñas de gasto de tipo 'Asento'."
+
+#. module: hr_expense_document_type
+#: model_terms:ir.ui.view,arch_db:hr_expense_document_type.res_config_settings_view_form_inherit_hr_expense_document_type
+msgid "Miscellaneous journal used when expense line type is Gasto."
+msgstr "Diario misceláneo empregado cando o tipo de liña de gasto é Gasto."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "New Expense Report, paid by %(paid_by)s (%(doc_type)s)"
+msgstr "Novo informe de gastos, pagado por %(paid_by)s (%(doc_type)s)"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid ""
+"No payable account found for employee '%(employee)s' or fallback partner "
+"'%(partner)s'."
+msgstr ""
+"Non se atopou ningunha conta a pagar para o empregado '%(employee)s' nin "
+"para o socio alternativo '%(partner)s'."
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_hr_expense__invoice_number
+msgid "Nº factura"
+msgstr "Nº de factura"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_hr_expense__invoice_notes
+msgid "Observaciones factura"
+msgstr "Observacións da factura"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "Please set an Expense Entry Journal in Settings."
+msgstr "Estableza un diario de asentos de gastos nos Axustes."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "Please specify a bank journal in order to generate accounting entries."
+msgstr "Especifique un diario bancario para xerar os asentos contables."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid ""
+"Please specify an Expense Entry Journal in settings in order to generate "
+"accounting entries."
+msgstr ""
+"Especifique un diario de asentos de gastos nos axustes para xerar os asentos"
+" contables."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid ""
+"Please specify an expense journal in order to generate accounting entries."
+msgstr "Especifique un diario de gastos para xerar os asentos contables."
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_hr_expense__invoice_partner_id
+msgid "Proveedor factura"
+msgstr "Provedor da factura"
+
+#. module: hr_expense_document_type
+#: model:ir.model.fields,field_description:hr_expense_document_type.field_hr_expense__expense_document_type
+msgid "Tipo de documento"
+msgstr "Tipo de documento"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You can not create report without category."
+msgstr "Non pode crear un informe sen categoría."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You can only generate accounting entry for approved expense(s)."
+msgstr "Só pode xerar asentos contables para os gastos aprobados."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You can't mix sample expenses and regular ones"
+msgstr "Non pode mesturar gastos de mostra con gastos normais"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report expenses for different companies in the same report."
+msgstr "Non pode incluír gastos de diferentes empresas no mesmo informe."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report expenses for different employees in the same report."
+msgstr ""
+"Non pode informar dos gastos de diferentes empregados no mesmo informe."
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report the expenses without amount!"
+msgstr "¡Non pode informar dos gastos sen un importe!"
+
+#. module: hr_expense_document_type
+#. odoo-python
+#: code:addons/hr_expense_document_type/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report twice the same line!"
+msgstr "Non pode incluír dúas veces a mesma liña!"

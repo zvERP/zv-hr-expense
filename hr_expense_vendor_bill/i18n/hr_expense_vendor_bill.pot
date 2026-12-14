@@ -1,0 +1,260 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_expense_vendor_bill
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 02:14+0000\n"
+"PO-Revision-Date: 2026-12-14 02:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "%(date_from)s - %(date_to)s"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "- %(expense)s: missing %(fields)s"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "@gastos %(employee)s con factura"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model,name:hr_expense_vendor_bill.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model,name:hr_expense_vendor_bill.model_hr_expense
+msgid "Expense"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_res_config_settings__expense_entry_journal_id
+#: model_terms:ir.ui.view,arch_db:hr_expense_vendor_bill.res_config_settings_view_form_inherit_hr_expense_vendor_bill
+msgid "Expense Entry Journal"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "Expense Entry Journal company must match the expense report company."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "Expense Entry Journal must be of type Miscellaneous."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model,name:hr_expense_vendor_bill.model_hr_expense_sheet
+msgid "Expense Report"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "Expenses in the same report must have the same document type."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields.selection,name:hr_expense_vendor_bill.selection__hr_expense__expense_document_type__invoice
+msgid "Factura"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,help:hr_expense_vendor_bill.field_hr_expense__expense_document_type
+msgid ""
+"Factura: crea factura proveedor. Gasto: crea asiento contable en diario "
+"miscelaneo."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_hr_expense__invoice_date_manual
+msgid "Fecha factura"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields.selection,name:hr_expense_vendor_bill.selection__hr_expense__expense_document_type__entry
+msgid "Gasto"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid ""
+"Invoice-type expenses require Supplier and Invoice Number:\n"
+"%(errors)s"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model,name:hr_expense_vendor_bill.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,help:hr_expense_vendor_bill.field_res_config_settings__expense_entry_journal_id
+msgid "Miscellaneous journal used for expense lines of type 'Entry'."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model_terms:ir.ui.view,arch_db:hr_expense_vendor_bill.res_config_settings_view_form_inherit_hr_expense_vendor_bill
+msgid "Miscellaneous journal used when expense line type is Gasto."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "New Expense Report, paid by %(paid_by)s (%(doc_type)s)"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid ""
+"No payable account found for employee '%(employee)s' or fallback partner "
+"'%(partner)s'."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_hr_expense__invoice_number
+msgid "Nº factura"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_hr_expense__invoice_notes
+msgid "Observaciones factura"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "Please set an Expense Entry Journal in Settings."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "Please specify a bank journal in order to generate accounting entries."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid ""
+"Please specify an Expense Entry Journal in settings in order to generate "
+"accounting entries."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid ""
+"Please specify an expense journal in order to generate accounting entries."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_hr_expense__invoice_partner_id
+msgid "Proveedor factura"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_hr_expense__expense_document_type
+msgid "Tipo de documento"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#: model:ir.model.fields,field_description:hr_expense_vendor_bill.field_hr_expense_sheet__use_invoice_journal
+msgid "Use Invoice Journal"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You can not create report without category."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You can only generate accounting entry for approved expense(s)."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You can't mix sample expenses and regular ones"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report expenses for different companies in the same report."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report expenses for different employees in the same report."
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report the expenses without amount!"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "You cannot report twice the same line!"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "invoice number"
+msgstr ""
+
+#. module: hr_expense_vendor_bill
+#. odoo-python
+#: code:addons/hr_expense_vendor_bill/models/hr_expense.py:0
+#, python-format
+msgid "supplier"
+msgstr ""
